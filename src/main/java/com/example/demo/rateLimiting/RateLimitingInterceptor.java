@@ -1,0 +1,78 @@
+package com.example.demo.rateLimiting;
+
+import io.github.bucket4j.Bandwidth;
+import io.github.bucket4j.Bucket;
+import io.github.bucket4j.Refill;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.HandlerInterceptor;
+
+import java.time.Duration;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+// Interceptor que roda ANTES do controller (no preHandle) e decide se a
+// requisição pode passar ou se já bateu no limite de requisições permitido.
+@Component
+public class RateLimitingInterceptor implements HandlerInterceptor {
+
+    // Guardamos um "balde" (Bucket) de tokens para cada IP que chamar o endpoint.
+    // Assim, o limite é por cliente: um IP que gastar todas as tentativas dele
+    // não afeta os outros IPs, que continuam com o balde cheio.
+    // Um mapa para cada endpoint, porque cada um tem um limite diferente.
+    private final Map<String, Bucket> bucketsPorIpCriarAdmin = new ConcurrentHashMap<>();
+    private final Map<String, Bucket> bucketsPorIpListarAdmin = new ConcurrentHashMap<>();
+
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        String metodoHttp = request.getMethod();
+        String caminho = request.getRequestURI();
+        String ipDoCliente = request.getRemoteAddr();
+
+        boolean ehRotaDeCriarAdmin = metodoHttp.equals("POST") && caminho.equals("/admin/criar");
+        boolean ehRotaDeListarAdmin = metodoHttp.equals("GET") && caminho.equals("/admin");
+
+        Bucket bucketDoCliente;
+
+        if (ehRotaDeCriarAdmin) {
+            // computeIfAbsent: se esse IP ainda não tem um balde, cria um novo.
+            // Se já tem, reaproveita o mesmo balde (com os tokens que sobraram).
+            bucketDoCliente = bucketsPorIpCriarAdmin.computeIfAbsent(ipDoCliente, ip -> criarBucketParaCriarAdmin());
+        } else if (ehRotaDeListarAdmin) {
+            bucketDoCliente = bucketsPorIpListarAdmin.computeIfAbsent(ipDoCliente, ip -> criarBucketParaListarAdmin());
+        } else {
+            // Qualquer outra rota não tem rate limiting, deixa passar direto.
+            return true;
+        }
+
+        // Tenta consumir 1 token do balde. Se não sobrar token, a requisição é bloqueada.
+        boolean tinhaTokenDisponivel = bucketDoCliente.tryConsume(1);
+
+        if (!tinhaTokenDisponivel) {
+            response.setStatus(429); // 429 = Too Many Requests
+            response.setContentType("text/plain;charset=UTF-8");
+            response.getWriter().write("Muitas requisições. Aguarde um pouco e tente novamente.");
+            return false; // false = interrompe aqui, o controller nunca é chamado
+        }
+
+        return true; // true = segue o fluxo normal, chama o controller
+    }
+
+    // Limite da criação de admin: 5 requisições por minuto, por IP.
+    // É um endpoint "sensível" (cria dados), por isso o limite é mais apertado.
+    private Bucket criarBucketParaCriarAdmin() {
+        Refill refil = Refill.greedy(5, Duration.ofMinutes(1));
+        Bandwidth limite = Bandwidth.classic(5, refil);
+        return Bucket.builder().addLimit(limite).build();
+    }
+
+    // Limite da listagem de admins: 20 requisições por minuto, por IP.
+    // É só leitura, por isso pode ser mais permissivo que o de criação.
+    private Bucket criarBucketParaListarAdmin() {
+        Refill refil = Refill.greedy(20, Duration.ofMinutes(1));
+        Bandwidth limite = Bandwidth.classic(20, refil);
+        return Bucket.builder().addLimit(limite).build();
+    }
+
+}

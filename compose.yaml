@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: demo2-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-demo2}
+      POSTGRES_USER: ${DB_USERNAME:-demo2}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-demo2}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - demo2-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  demo2-postgres-data:
