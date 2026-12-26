@@ -3,7 +3,6 @@ package com.example.demo.security;
 import com.example.demo.Utils.UtilsClass;
 import com.example.demo.data.pessoas.AdminEntity;
 import com.example.demo.data.pessoas.PessoaEntity;
-import com.example.demo.data.RoleEntity;
 import com.example.demo.data.pessoas.UserEntity;
 import com.example.demo.repository.PessoasRepository;
 import com.example.demo.repository.UsersRepository;
@@ -12,7 +11,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
-import java.util.List;
 import java.util.Optional;
 
 public class CustomUserDetailsService implements UserDetailsService {
@@ -44,16 +42,12 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     private UserDetails construirUserDetails(PessoaEntity pessoa) {
-        List<RoleEntity> roles = pessoa.getRoles();
-        String[] nomesDasRoles = new String[roles.size()];
-        for (int i = 0; i < roles.size(); i++) {
-            nomesDasRoles[i] = roles.get(i).name();
-        }
+        String nomeDaRole = pessoa.getRole().name();
 
         return User.builder()
                 .username(pessoa.getEmail())
                 .password(pessoa.getSenha())
-                .roles(nomesDasRoles)
+                .roles(nomeDaRole)
                 .build();
     }
 

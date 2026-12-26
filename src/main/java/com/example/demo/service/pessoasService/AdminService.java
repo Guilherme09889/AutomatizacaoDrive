@@ -81,7 +81,7 @@ public class AdminService {
                 cpfNormalizado,
                 senhaCriptografada,
                 telefoneNormalizado,
-                List.of(RoleEntity.ADMIN),
+                RoleEntity.ADMIN,
                 true
         );
 

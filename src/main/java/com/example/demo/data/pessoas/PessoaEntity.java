@@ -3,8 +3,6 @@ package com.example.demo.data.pessoas;
 import com.example.demo.data.RoleEntity;
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.regex.Pattern;
 
 @MappedSuperclass
@@ -32,23 +30,22 @@ public class PessoaEntity {
     @Column(nullable = false, unique = true)
     private String telefone;
 
-    @ElementCollection(fetch = FetchType.EAGER)
     @Enumerated(EnumType.STRING)
-    @Column(name = "role")
-    private List<RoleEntity> roles = new ArrayList<>();
+    @Column(nullable = false)
+    private RoleEntity role;
 
     @Column
     private boolean ativo;
 
     public PessoaEntity(Long id, String nome, String email, String cpf, String senha, String telefone,
-                         List<RoleEntity> roles, boolean ativo) {
+                         RoleEntity role, boolean ativo) {
         setId(id);
         setNome(nome);
         setEmail(email);
         setCpf(cpf);
         setSenha(senha);
         setTelefone(telefone);
-        setRoles(roles);
+        setRole(role);
         setAtivo(ativo);
     }
 
@@ -134,15 +131,15 @@ public class PessoaEntity {
         this.telefone = telefoneNumerico;
     }
 
-    public List<RoleEntity> getRoles() {
-        return roles;
+    public RoleEntity getRole() {
+        return role;
     }
 
-    public void setRoles(List<RoleEntity> roles) {
-        if (roles == null || roles.isEmpty()) {
-            throw new IllegalArgumentException("Roles não pode ser vazio");
+    public void setRole(RoleEntity role) {
+        if (role == null) {
+            throw new IllegalArgumentException("Role não pode ser vazia");
         }
-        this.roles = roles;
+        this.role = role;
     }
 
     public boolean isAtivo() {

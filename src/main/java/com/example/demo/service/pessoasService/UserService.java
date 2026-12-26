@@ -81,7 +81,7 @@ public class UserService {
                 cpfNormalizado,
                 senhaCriptografada,
                 telefoneNormalizado,
-                List.of(RoleEntity.USER),
+                RoleEntity.USER,
                 true
         );
 
