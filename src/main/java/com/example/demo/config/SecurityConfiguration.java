@@ -26,8 +26,8 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain (HttpSecurity http) throws Exception{
         return http
                 .csrf(AbstractHttpConfigurer::disable)
-                //.formLogin(Customizer.withDefaults())
-                .httpBasic(Customizer.withDefaults())
+                .formLogin(Customizer.withDefaults())
+                //.httpBasic(Customizer.withDefaults())
 
                 .authorizeHttpRequests(authorize -> {
 
@@ -41,8 +41,10 @@ public class SecurityConfiguration {
 
 
                     authorize.anyRequest().authenticated();
-
                 })
+
+                .oauth2Login(Customizer.withDefaults())
+
                 .build();
     }
 

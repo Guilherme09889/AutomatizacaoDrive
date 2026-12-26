@@ -122,6 +122,8 @@ classpath:/home/guilhermekochhannreisdorfer/.m2/repository/tools/jackson/core/ja
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/ai/spring-ai-autoconfigure-model-chat-client/2.1.1/spring-ai-autoconfigure-model-chat-client-2.1.1.jar	15134:1797518211000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/ai/spring-ai-autoconfigure-model-chat-memory/2.1.1/spring-ai-autoconfigure-model-chat-memory-2.1.1.jar	5661:1797518211000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/com/bucket4j/bucket4j_jdk17-core/8.14.0/bucket4j_jdk17-core-8.14.0.jar	419928:1723965690000
+classpath:/home/guilhermekochhannreisdorfer/.m2/repository/me/paulschwarz/springboot4-dotenv/5.1.0/springboot4-dotenv-5.1.0.jar	5708:1767337605000
+classpath:/home/guilhermekochhannreisdorfer/.m2/repository/me/paulschwarz/spring-dotenv/5.1.0/spring-dotenv-5.1.0.jar	10153:1767337549000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat-runtime/4.2.1/spring-boot-starter-tomcat-runtime-4.2.1.jar	7175:1797518235000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-tomcat/4.2.1/spring-boot-tomcat-4.2.1.jar	136868:1797518238000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-web-server/4.2.1/spring-boot-web-server-4.2.1.jar	188351:1797518239000
