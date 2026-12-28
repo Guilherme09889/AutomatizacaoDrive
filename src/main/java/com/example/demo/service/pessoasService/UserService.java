@@ -6,6 +6,7 @@ import com.example.demo.data.pessoas.UserEntity;
 import com.example.demo.dto.PaginaResposta;
 import com.example.demo.dto.user.UserCriar;
 import com.example.demo.dto.user.UserResumo;
+import com.example.demo.repository.PessoasRepository;
 import com.example.demo.repository.UsersRepository;
 import com.example.demo.service.logService.LogService;import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -31,13 +32,16 @@ public class UserService {
             Set.of("id", "nome", "email", "cpf", "telefone", "ativo");
 
     private final UsersRepository usersRepository;
+    private final PessoasRepository pessoasRepository;
     private final LogService logService;
     private final PasswordEncoder passwordEncoder;
     private final VerificarSenha verificarSenha;
 
-    public UserService(UsersRepository usersRepository, LogService logService,
-                        PasswordEncoder passwordEncoder, VerificarSenha verificarSenha) {
+    public UserService(UsersRepository usersRepository, PessoasRepository pessoasRepository,
+                        LogService logService, PasswordEncoder passwordEncoder,
+                        VerificarSenha verificarSenha) {
         this.usersRepository = usersRepository;
+        this.pessoasRepository = pessoasRepository;
         this.logService = logService;
         this.passwordEncoder = passwordEncoder;
         this.verificarSenha = verificarSenha;
@@ -52,24 +56,27 @@ public class UserService {
         String cpfNormalizado = UtilsClass.normalizarCpf(userCriar.cpf());
         String telefoneNormalizado = UtilsClass.normalizarTelefone(userCriar.telefone());
 
-        boolean emailJaCadastrado = usersRepository.existsByEmail(emailNormalizado);
-        if (emailJaCadastrado) {
-            throw new IllegalArgumentException("Já existe um usuário cadastrado com esse email");
+        boolean emailDeAdmin = pessoasRepository.existsByEmail(emailNormalizado);
+        boolean emailDeUser = usersRepository.existsByEmail(emailNormalizado);
+        if (emailDeAdmin || emailDeUser) {
+            throw new IllegalArgumentException("Já existe um cadastro com esse email");
         }
 
-        boolean telefoneJaCadastrado = usersRepository.existsByTelefone(telefoneNormalizado);
-        if (telefoneJaCadastrado) {
-            throw new IllegalArgumentException("Já existe um usuário cadastrado com esse telefone");
+        boolean telefoneDeAdmin = pessoasRepository.existsByTelefone(telefoneNormalizado);
+        boolean telefoneDeUser = usersRepository.existsByTelefone(telefoneNormalizado);
+        if (telefoneDeAdmin || telefoneDeUser) {
+            throw new IllegalArgumentException("Já existe um cadastro com esse telefone");
         }
 
-        boolean cpfJaCadastrado = usersRepository.findByCpf(cpfNormalizado).isPresent();
-        if (cpfJaCadastrado) {
-            throw new IllegalArgumentException("Já existe um usuário cadastrado com esse cpf");
+        boolean cpfDeAdmin = pessoasRepository.findByCpf(cpfNormalizado).isPresent();
+        boolean cpfDeUser = usersRepository.findByCpf(cpfNormalizado).isPresent();
+        if (cpfDeAdmin || cpfDeUser) {
+            throw new IllegalArgumentException("Já existe um cadastro com esse cpf");
         }
 
         boolean senhaJaCadastrada = verificarSenha.senhaJaCadastrada(userCriar.senha());
         if (senhaJaCadastrada) {
-            throw new IllegalArgumentException("Já existe um usuário cadastrado com essa senha");
+            throw new IllegalArgumentException("Já existe um cadastro com essa senha");
         }
 
         String senhaCriptografada = passwordEncoder.encode(userCriar.senha());

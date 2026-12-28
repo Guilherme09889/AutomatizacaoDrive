@@ -26,7 +26,7 @@ public class CustomAuthentication implements Authentication {
 
     @Override
     public @Nullable Object getCredentials() {
-        return null;
+        return user.getSenha();
     }
 
     @Override
@@ -36,7 +36,7 @@ public class CustomAuthentication implements Authentication {
 
     @Override
     public @Nullable Object getPrincipal() {
-        return null;
+        return user;
     }
 
     @Override

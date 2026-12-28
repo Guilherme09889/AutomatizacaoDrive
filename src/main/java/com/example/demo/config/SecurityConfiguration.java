@@ -4,6 +4,7 @@ package com.example.demo.config;
 import com.example.demo.repository.PessoasRepository;
 import com.example.demo.repository.UsersRepository;
 import com.example.demo.security.CustomUserDetailsService;
+import com.example.demo.security.LoginSocialSucessHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -23,7 +24,9 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfiguration {
 
     @Bean
-    public SecurityFilterChain securityFilterChain (HttpSecurity http) throws Exception{
+    public SecurityFilterChain securityFilterChain (HttpSecurity http,
+                                                    LoginSocialSucessHandler sucessHandler)
+            throws Exception{
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(Customizer.withDefaults())
@@ -43,7 +46,9 @@ public class SecurityConfiguration {
                     authorize.anyRequest().authenticated();
                 })
 
-                .oauth2Login(Customizer.withDefaults())
+                .oauth2Login(oauth2 -> {
+                    oauth2.successHandler(sucessHandler);
+                })
 
                 .build();
     }
@@ -53,8 +58,9 @@ public class SecurityConfiguration {
         return new BCryptPasswordEncoder(10);
     }
 
-    @Bean
-    public UserDetailsService userDetailsService(PessoasRepository pessoasRepository, UsersRepository usersRepository){
+
+    public UserDetailsService userDetailsService(PessoasRepository pessoasRepository,
+                                                 UsersRepository usersRepository){
         return new CustomUserDetailsService(pessoasRepository, usersRepository);
     }
 }

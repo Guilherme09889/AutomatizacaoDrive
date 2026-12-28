@@ -28,7 +28,9 @@ import org.springframework.boot.security.autoconfigure.web.servlet.ServletWebSec
         SecurityFilterAutoConfiguration.class,
         ServletWebSecurityAutoConfiguration.class
 })
-public class Demo2Application {
+public class
+
+Demo2Application {
 
     public static void main(String[] args) {
         SpringApplication.run(Demo2Application.class, args);
