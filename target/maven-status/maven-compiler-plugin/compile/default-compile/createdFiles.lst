@@ -27,7 +27,6 @@ com/example/demo/Utils/UtilsClass.class
 com/example/demo/data/pessoas/PessoaEntity.class
 com/example/demo/service/logService/LogService.class
 com/example/demo/controller/UserController.class
-com/example/demo/security/CustomUserDetailsService.class
 com/example/demo/repository/PessoasRepository.class
 com/example/demo/data/log/LogEntity.class
 com/example/demo/dto/PaginaResposta.class

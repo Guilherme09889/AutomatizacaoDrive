@@ -27,7 +27,6 @@
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/repository/UsersRepository.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/security/CustomAuthentication.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/security/CustomAuthenticationProvider.java
-/home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/security/CustomUserDetailsService.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/security/LoginSocialSucessHandler.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/service/logService/LogService.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/service/logService/OrdenarPorDataHoraDescrescente.java
