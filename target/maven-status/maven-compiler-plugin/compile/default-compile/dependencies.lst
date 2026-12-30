@@ -60,6 +60,7 @@ classpath:/home/guilhermekochhannreisdorfer/.m2/repository/com/nimbusds/nimbus-j
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-starter-security-oauth2-resource-server/4.2.1/spring-boot-starter-security-oauth2-resource-server-4.2.1.jar	7210:1797518235000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-security-oauth2-resource-server/4.2.1/spring-boot-security-oauth2-resource-server-4.2.1.jar	67562:1797518228000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/security/spring-security-oauth2-resource-server/7.2.1/spring-security-oauth2-resource-server-7.2.1.jar	153794:1797511223000
+classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-starter-oauth2-authorization-server/4.2.1/spring-boot-starter-oauth2-authorization-server-4.2.1.jar	7239:1797518234000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-starter-validation/4.2.1/spring-boot-starter-validation-4.2.1.jar	7197:1797518236000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-validation/4.2.1/spring-boot-validation-4.2.1.jar	17647:1797518239000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/hibernate/validator/hibernate-validator/9.1.6.Final/hibernate-validator-9.1.6.Final.jar	1409428:1793546068000
