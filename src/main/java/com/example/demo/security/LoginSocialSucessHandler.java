@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.FactorGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
@@ -19,6 +20,12 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.util.Optional;
 
+// O QUE FAZ: roda logo depois que o login com o Google dá certo. Procura no nosso banco
+// o email que o Google enviou e troca o login do Google pelo nosso CustomAuthentication.
+// Exemplo: o Google confirma maria@gmail.com, e aqui vemos se ela é admin ou usuário.
+//
+// POR QUE: o Google confirma quem é a pessoa, mas não sabe se ela tem cadastro aqui
+// nem qual é a permissão dela. Quem não tem cadastro é recusado.
 @Component
 public class LoginSocialSucessHandler extends SavedRequestAwareAuthenticationSuccessHandler {
 
@@ -54,7 +61,7 @@ public class LoginSocialSucessHandler extends SavedRequestAwareAuthenticationSuc
         if(adminEncontrado.isPresent()){
             AdminEntity admin = adminEncontrado.get();
             // Troca a autenticação do Google pela nossa, feita com o cadastro do banco
-            authentication = new CustomAuthentication(admin);
+            authentication = new CustomAuthentication(admin, FactorGrantedAuthority.AUTHORIZATION_CODE_AUTHORITY);
             SecurityContextHolder.getContext().setAuthentication(authentication);
         } else {
             // Se não é admin, procura entre os usuários comuns
@@ -70,7 +77,7 @@ public class LoginSocialSucessHandler extends SavedRequestAwareAuthenticationSuc
             }
             UserEntity user = userEncontrado.get();
             // Mesma troca feita para o admin, agora com o usuário comum
-            authentication = new CustomAuthentication(user);
+            authentication = new CustomAuthentication(user, FactorGrantedAuthority.AUTHORIZATION_CODE_AUTHORITY);
             SecurityContextHolder.getContext().setAuthentication(authentication);
         }
 

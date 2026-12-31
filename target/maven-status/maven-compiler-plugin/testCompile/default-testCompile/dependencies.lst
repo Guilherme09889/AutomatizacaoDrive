@@ -1,4 +1,4 @@
-classpath:/home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/target/classes	34:4e50cdfc58dd3a28bf8e39a1c9a8d3c16e4093307bcc8ac6c9059439c961637e
+classpath:/home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/target/classes	45:fd50ed98f4fc6f343c13d5e76f224ad2d5416a5c213d74f96a12bcc26240863f
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa/4.2.1/spring-boot-starter-data-jpa-4.2.1.jar	7191:1797518230000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-starter/4.2.1/spring-boot-starter-4.2.1.jar	7198:1797518237000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-starter-logging/4.2.1/spring-boot-starter-logging-4.2.1.jar	7173:1797518233000
@@ -68,6 +68,7 @@ classpath:/home/guilhermekochhannreisdorfer/.m2/repository/com/nimbusds/nimbus-j
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-starter-security-oauth2-resource-server/4.2.1/spring-boot-starter-security-oauth2-resource-server-4.2.1.jar	7210:1797518235000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-security-oauth2-resource-server/4.2.1/spring-boot-security-oauth2-resource-server-4.2.1.jar	67562:1797518228000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/security/spring-security-oauth2-resource-server/7.2.1/spring-security-oauth2-resource-server-7.2.1.jar	153794:1797511223000
+classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-starter-oauth2-authorization-server/4.2.1/spring-boot-starter-oauth2-authorization-server-4.2.1.jar	7239:1797518234000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-starter-validation/4.2.1/spring-boot-starter-validation-4.2.1.jar	7197:1797518236000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/springframework/boot/spring-boot-validation/4.2.1/spring-boot-validation-4.2.1.jar	17647:1797518239000
 classpath:/home/guilhermekochhannreisdorfer/.m2/repository/org/hibernate/validator/hibernate-validator/9.1.6.Final/hibernate-validator-9.1.6.Final.jar	1409428:1793546068000

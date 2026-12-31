@@ -10,10 +10,14 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+// O QUE FAZ: define as regras de acesso do nosso sistema: quais rotas são livres,
+// quais exigem login e como a pessoa pode entrar (email e senha, ou Google).
+// Exemplo: POST /user/criar é livre, mas GET /user exige login.
+//
+// POR QUE: as regras gerais ficam em um lugar só, e uma rota nova já nasce protegida,
+// porque tudo que não foi liberado aqui exige login.
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true)
@@ -47,10 +51,5 @@ public class SecurityConfiguration {
                 })
 
                 .build();
-    }
-
-    @Bean
-    public PasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder(10);
     }
 }

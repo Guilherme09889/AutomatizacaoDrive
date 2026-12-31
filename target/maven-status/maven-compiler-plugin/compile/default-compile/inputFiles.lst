@@ -1,8 +1,8 @@
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/Demo2Application.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/ServletInitializer.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/Utils/UtilsClass.java
+/home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/config/AuthorizationServerConfiguration.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/config/AuthorizationServiceConfiguration.java
-/home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/config/CustomRegisteredClienteRepository.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/config/SecurityConfiguration.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/controller/AdminController.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/controller/ClientController.java
@@ -34,6 +34,7 @@
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/repository/UsersRepository.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/security/CustomAuthentication.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/security/CustomAuthenticationProvider.java
+/home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/security/CustomRegisteredClienteRepository.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/security/LoginSocialSucessHandler.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/service/client/ClientService.java
 /home/guilhermekochhannreisdorfer/Área de trabalho/spring/Gerador de documentos/demo2/src/main/java/com/example/demo/service/client/SecretJaCadastrado.java

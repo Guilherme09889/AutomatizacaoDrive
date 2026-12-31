@@ -4,6 +4,7 @@ com/example/demo/service/logService/OrdenarPorDataHoraDescrescente.class
 com/example/demo/dto/admin/AdminCriar.class
 com/example/demo/security/CustomAuthentication.class
 com/example/demo/security/CustomAuthenticationProvider.class
+com/example/demo/security/CustomRegisteredClienteRepository.class
 com/example/demo/service/client/SecretJaCadastrado.class
 com/example/demo/repository/UserLogRepository.class
 com/example/demo/repository/UsersRepository.class
@@ -17,7 +18,6 @@ com/example/demo/rateLimiting/RateLimitingInterceptor.class
 com/example/demo/repository/ClientRepository.class
 com/example/demo/security/LoginSocialSucessHandler.class
 com/example/demo/controller/ClientController.class
-com/example/demo/config/CustomRegisteredClienteRepository.class
 com/example/demo/controller/AdminController.class
 com/example/demo/service/pessoasService/AdminService.class
 com/example/demo/controller/LogController.class
@@ -39,5 +39,6 @@ com/example/demo/data/log/LogEntity.class
 com/example/demo/dto/Client/ClientResumo.class
 com/example/demo/dto/PaginaResposta.class
 com/example/demo/data/pessoas/AdminEntity.class
+com/example/demo/config/AuthorizationServerConfiguration.class
 com/example/demo/data/pessoas/ClientEntity.class
 com/example/demo/dto/admin/AdminResumo.class
