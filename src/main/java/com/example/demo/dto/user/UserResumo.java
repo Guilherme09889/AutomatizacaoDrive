@@ -1,6 +1,6 @@
 package com.example.demo.dto.user;
 
-import com.example.demo.data.pessoas.UserEntity;
+import com.example.demo.controller.data.pessoas.UserEntity;
 
 public record UserResumo(
         Long id,

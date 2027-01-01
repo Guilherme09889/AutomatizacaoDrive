@@ -1,8 +1,8 @@
 package com.example.demo.service.pessoasService;
 
 import com.example.demo.Utils.UtilsClass;
-import com.example.demo.data.RoleEntity;
-import com.example.demo.data.pessoas.UserEntity;
+import com.example.demo.controller.data.RoleEntity;
+import com.example.demo.controller.data.pessoas.UserEntity;
 import com.example.demo.dto.PaginaResposta;
 import com.example.demo.dto.user.UserCriar;
 import com.example.demo.dto.user.UserResumo;

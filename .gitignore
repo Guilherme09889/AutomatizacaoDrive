@@ -4,6 +4,7 @@ build/
 
 ### Arquivos pessoais (nunca vão pro GitHub) ###
 .env
+chaves/
 atalhos.md
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/

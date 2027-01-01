@@ -20,7 +20,7 @@ public class WebConfig implements WebMvcConfigurer {
         // "/admin/**" cobre tanto o POST /admin/criar quanto o GET /admin.
         // O próprio interceptor decide, por método + caminho, qual limite aplicar.
         registry.addInterceptor(rateLimitingInterceptor)
-                .addPathPatterns("/admin/**");
+                .addPathPatterns("/admin/**", "/auth/login");
     }
 
 }

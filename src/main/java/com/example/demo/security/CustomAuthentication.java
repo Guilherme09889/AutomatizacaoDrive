@@ -1,6 +1,6 @@
 package com.example.demo.security;
 
-import com.example.demo.data.pessoas.PessoaEntity;
+import com.example.demo.controller.data.pessoas.PessoaEntity;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -14,9 +14,8 @@ import java.util.List;
 // e informa ao Spring o email e a permissão dela.
 // Exemplo: um admin recebe a permissão ROLE_ADMIN, que o hasRole('ADMIN') confere.
 //
-// POR QUE: o Spring não conhece a nossa PessoaEntity. Com esta classe, o login por senha
-// e o login com Google terminam com o mesmo crachá, e o resto do código não precisa
-// saber por qual dos dois a pessoa entrou.
+// POR QUE: o Spring não conhece a nossa PessoaEntity. O CustomAuthenticationProvider
+// devolve este crachá quando o email e a senha estão certos.
 public class CustomAuthentication implements Authentication {
 
     private final PessoaEntity user;

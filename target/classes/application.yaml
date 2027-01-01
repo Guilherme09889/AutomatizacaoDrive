@@ -22,3 +22,12 @@ spring:
           google:
             client-id: ${GOOGLE_CLIENT_ID}
             client-secret: ${GOOGLE_CLIENT_SECRET}
+
+login:
+  # Endereço do front: liberado no CORS e para onde o login com Google volta
+  url-do-front: ${FRONT_URL:http://localhost:3000}
+  # Em produção deixe true. Use false só para testar em http (ex.: Postman)
+  cookie-so-em-https: ${COOKIE_SO_EM_HTTPS:true}
+  # Arquivos com as chaves que assinam e conferem os tokens (não vão pro GitHub)
+  chave-privada: file:${CHAVE_PRIVADA:chaves/privada.pem}
+  chave-publica: file:${CHAVE_PUBLICA:chaves/publica.pem}

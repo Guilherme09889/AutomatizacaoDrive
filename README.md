@@ -10,16 +10,26 @@
    DB_USERNAME=demo2
    DB_PASSWORD=demo2
    ANTHROPIC_API_KEY=
+   GOOGLE_CLIENT_ID=
+   GOOGLE_CLIENT_SECRET=
+   FRONT_URL=http://localhost:3000
+   COOKIE_SO_EM_HTTPS=true
    ```
-2. Suba o Postgres (o `docker compose` já lê o `.env` sozinho):
+2. Crie as chaves que assinam os tokens (só na primeira vez; a pasta `chaves` não vai pro GitHub):
+   ```bash
+   mkdir -p chaves
+   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out chaves/privada.pem
+   openssl rsa -in chaves/privada.pem -pubout -out chaves/publica.pem
+   ```
+3. Suba o Postgres (o `docker compose` já lê o `.env` sozinho):
    ```bash
    docker compose up -d
    ```
-3. Exporte as variáveis pro shell antes de rodar a aplicação (o Maven não lê `.env` sozinho):
+4. Exporte as variáveis pro shell antes de rodar a aplicação (o Maven não lê `.env` sozinho):
    ```bash
    export $(grep -v '^#' .env | xargs)
    ```
-4. Suba a aplicação:
+5. Suba a aplicação:
    ```bash
    mvn spring-boot:run
    ```
@@ -58,7 +68,20 @@ Registre um novo Server com **Host** `localhost`, **Port** `5432`, **Maintenance
 
 ## Autenticação
 
-Não existem mais usuários fixos em memória — a autenticação é feita contra o banco (`CustomUserDetailsService`), usando **email + senha** de um `AdminEntity` ou `UserEntity` já cadastrado. Ou seja: pra testar rotas autenticadas, primeiro crie um admin ou usuário (`POST /admin/criar` ou `POST /user/criar`) e use o **email** e a **senha em texto puro** que você mandou no cadastro como Basic Auth.
+O login usa o **email + senha** de um admin ou usuário já cadastrado e devolve dois tokens:
+
+- **Access token** (15 minutos): vem no corpo da resposta. Envie em toda chamada, no cabeçalho `Authorization: Bearer <token>`.
+- **Refresh token** (7 dias): vai em um cookie que o JavaScript não lê. Serve só para pedir um access token novo, e cada um funciona uma única vez.
+
+| Rota | O que faz |
+|------|-----------|
+| `POST /auth/login` | recebe `{"email": "...", "senha": "..."}` e devolve os tokens (limite: 5/min por IP) |
+| `POST /auth/refresh` | usa o cookie para devolver um access token novo |
+| `POST /auth/logout` | cancela o refresh token e apaga o cookie |
+| `GET /auth/me` | devolve quem está logado |
+| `GET /oauth2/authorization/google` | abre o login com Google; no fim, volta para o `FRONT_URL` (se der errado, com `?erro=google`) |
+
+No Postman, faça o login, copie o `accessToken` e use em **Authorization → Bearer Token**. Para testar o `/auth/refresh` em `http`, coloque `COOKIE_SO_EM_HTTPS=false` no `.env`.
 
 | Rota                              | Acesso                          |
 |------------------------------------|----------------------------------|
@@ -133,7 +156,7 @@ Resposta de sucesso (`200`): `"Admin Admin Teste criado com sucesso!"`
 
 ### Listar admins — `GET /admin`
 
-- **Authorization**: Basic Auth (email + senha de um admin ou user já cadastrado)
+- **Authorization**: Bearer Token (access token de um admin ou user já cadastrado)
 
 | Parâmetro | Exemplo    | Observação                           |
 |-----------|------------|---------------------------------------|
@@ -149,7 +172,7 @@ Exemplo de URL completa: `http://localhost:8080/admin?page=0&size=5&sort=email,d
 
 ### Deletar admin — `DELETE /admin/{id}`
 
-- **Authorization**: Basic Auth (email + senha de um admin)
+- **Authorization**: Bearer Token (access token de um admin)
 - Não deixa deletar o último admin cadastrado.
 
 ### Criar usuário — `POST /user/criar`
@@ -173,15 +196,15 @@ Resposta de sucesso (`200`): `"Usuário Usuario Teste criado com sucesso!"`
 
 ### Listar usuários — `GET /user`
 
-- **Authorization**: Basic Auth (email + senha de um admin)
+- **Authorization**: Bearer Token (access token de um admin)
 - Mesmos parâmetros de paginação do `GET /admin` (`page`, `size`, `sort`), com `sort` padrão `nome,asc`.
 
 ### Deletar usuário — `DELETE /user/{id}`
 
-- **Authorization**: Basic Auth (email + senha de um admin)
+- **Authorization**: Bearer Token (access token de um admin)
 
 ### Logs de ações — `GET /log` e `GET /log/usuario/{id}`
 
-- **Authorization**: Basic Auth (email + senha de um admin)
+- **Authorization**: Bearer Token (access token de um admin)
 - `GET /log`: lista todos os atos (admin + user) ordenados do mais recente pro mais antigo.
 - `GET /log/usuario/{id}?tipo=ADMIN` ou `?tipo=USER`: lista os atos de uma pessoa específica.

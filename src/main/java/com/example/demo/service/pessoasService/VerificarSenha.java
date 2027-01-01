@@ -1,7 +1,7 @@
 package com.example.demo.service.pessoasService;
 
-import com.example.demo.data.pessoas.AdminEntity;
-import com.example.demo.data.pessoas.UserEntity;
+import com.example.demo.controller.data.pessoas.AdminEntity;
+import com.example.demo.controller.data.pessoas.UserEntity;
 import com.example.demo.repository.PessoasRepository;
 import com.example.demo.repository.UsersRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;

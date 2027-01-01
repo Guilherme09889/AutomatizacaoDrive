@@ -23,15 +23,19 @@ public class RateLimitingInterceptor implements HandlerInterceptor {
     // Um mapa para cada endpoint, porque cada um tem um limite diferente.
     private final Map<String, Bucket> bucketsPorIpCriarAdmin = new ConcurrentHashMap<>();
     private final Map<String, Bucket> bucketsPorIpListarAdmin = new ConcurrentHashMap<>();
+    private final Map<String, Bucket> bucketsPorIpLogin = new ConcurrentHashMap<>();
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String metodoHttp = request.getMethod();
-        String caminho = request.getRequestURI();
+        // getServletPath devolve o caminho já decodificado. Exemplo: /auth/%6Cogin vira /auth/login,
+        // então ninguém escapa do limite escrevendo a rota de outro jeito
+        String caminho = request.getServletPath();
         String ipDoCliente = request.getRemoteAddr();
 
         boolean ehRotaDeCriarAdmin = metodoHttp.equals("POST") && caminho.equals("/admin/criar");
         boolean ehRotaDeListarAdmin = metodoHttp.equals("GET") && caminho.equals("/admin");
+        boolean ehRotaDeLogin = metodoHttp.equals("POST") && caminho.equals("/auth/login");
 
         Bucket bucketDoCliente;
 
@@ -41,6 +45,8 @@ public class RateLimitingInterceptor implements HandlerInterceptor {
             bucketDoCliente = bucketsPorIpCriarAdmin.computeIfAbsent(ipDoCliente, ip -> criarBucketParaCriarAdmin());
         } else if (ehRotaDeListarAdmin) {
             bucketDoCliente = bucketsPorIpListarAdmin.computeIfAbsent(ipDoCliente, ip -> criarBucketParaListarAdmin());
+        } else if (ehRotaDeLogin) {
+            bucketDoCliente = bucketsPorIpLogin.computeIfAbsent(ipDoCliente, ip -> criarBucketParaLogin());
         } else {
             // Qualquer outra rota não tem rate limiting, deixa passar direto.
             return true;
@@ -62,6 +68,14 @@ public class RateLimitingInterceptor implements HandlerInterceptor {
     // Limite da criação de admin: 5 requisições por minuto, por IP.
     // É um endpoint "sensível" (cria dados), por isso o limite é mais apertado.
     private Bucket criarBucketParaCriarAdmin() {
+        Refill refil = Refill.greedy(5, Duration.ofMinutes(1));
+        Bandwidth limite = Bandwidth.classic(5, refil);
+        return Bucket.builder().addLimit(limite).build();
+    }
+
+    // Limite do login: 5 tentativas por minuto, por IP.
+    // Atrapalha quem tenta adivinhar a senha de alguém testando várias.
+    private Bucket criarBucketParaLogin() {
         Refill refil = Refill.greedy(5, Duration.ofMinutes(1));
         Bandwidth limite = Bandwidth.classic(5, refil);
         return Bucket.builder().addLimit(limite).build();

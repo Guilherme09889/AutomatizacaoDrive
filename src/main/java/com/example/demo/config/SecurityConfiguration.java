@@ -2,6 +2,7 @@ package com.example.demo.config;
 
 
 import com.example.demo.security.LoginSocialSucessHandler;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -10,7 +11,14 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 // O QUE FAZ: define as regras de acesso do nosso sistema: quais rotas são livres,
 // quais exigem login e como a pessoa pode entrar (email e senha, ou Google).
@@ -25,14 +33,25 @@ public class SecurityConfiguration {
 
     @Bean
     public SecurityFilterChain securityFilterChain (HttpSecurity http,
-                                                    LoginSocialSucessHandler sucessHandler)
+                                                    LoginSocialSucessHandler sucessHandler,
+                                                    @Value("${login.url-do-front}") String urlDoFront)
             throws Exception{
         return http
                 .csrf(AbstractHttpConfigurer::disable)
-                .formLogin(Customizer.withDefaults())
-                //.httpBasic(Customizer.withDefaults())
+
+                // Usa as regras do corsConfigurationSource, logo abaixo
+                .cors(Customizer.withDefaults())
+
+                // O login não fica guardado em sessão: quem prova o login é o token
+                .sessionManagement(sessao -> {
+                    sessao.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+                })
 
                 .authorizeHttpRequests(authorize -> {
+
+                    //Endpoints de login
+                    authorize.requestMatchers(HttpMethod.POST, "/auth/login", "/auth/refresh", "/auth/logout")
+                            .permitAll();
 
                     //Endpoints do Admin
                     authorize.requestMatchers(HttpMethod.POST, "/admin/**")
@@ -46,10 +65,37 @@ public class SecurityConfiguration {
                     authorize.anyRequest().authenticated();
                 })
 
+                // Aceita o token enviado no cabeçalho Authorization
+                .oauth2ResourceServer(servidor -> {
+                    servidor.jwt(Customizer.withDefaults());
+                })
+
+                // Login com Google. Se der errado, volta para o front com um aviso na URL
                 .oauth2Login(oauth2 -> {
                     oauth2.successHandler(sucessHandler);
+                    oauth2.failureUrl(urlDoFront + "?erro=google");
+                })
+
+                // Sem token, responde 401 em vez de mandar para uma tela de login
+                .exceptionHandling(erros -> {
+                    erros.authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint());
                 })
 
                 .build();
+    }
+
+    // O navegador só deixa o nosso front chamar a API se o endereço dele estiver aqui
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource(@Value("${login.url-do-front}") String urlDoFront) {
+        CorsConfiguration regras = new CorsConfiguration();
+        regras.setAllowedOrigins(List.of(urlDoFront));
+        regras.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE"));
+        regras.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        // Permite enviar o cookie do refresh token
+        regras.setAllowCredentials(true);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", regras);
+        return source;
     }
 }
