@@ -1,6 +1,6 @@
 package com.example.demo.controller;
 
-import com.example.demo.controller.data.pessoas.PessoaEntity;
+import com.example.demo.data.pessoas.PessoaEntity;
 import com.example.demo.dto.login.LoginDTO;
 import com.example.demo.dto.login.PessoaLogada;
 import com.example.demo.dto.login.TokenResposta;

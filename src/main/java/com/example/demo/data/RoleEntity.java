@@ -1,4 +1,4 @@
-package com.example.demo.controller.data;
+package com.example.demo.data;
 
 public enum RoleEntity {
     ADMIN,

@@ -1,4 +1,4 @@
-package com.example.demo.controller.data.login;
+package com.example.demo.data.login;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

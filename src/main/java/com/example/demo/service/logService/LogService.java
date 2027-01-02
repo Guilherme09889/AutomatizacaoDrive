@@ -1,9 +1,9 @@
 package com.example.demo.service.logService;
 
-import com.example.demo.controller.data.pessoas.AdminEntity;
-import com.example.demo.controller.data.pessoas.UserEntity;
-import com.example.demo.controller.data.log.AdminLogEntity;
-import com.example.demo.controller.data.log.UserLogEntity;
+import com.example.demo.data.pessoas.AdminEntity;
+import com.example.demo.data.pessoas.UserEntity;
+import com.example.demo.data.log.AdminLogEntity;
+import com.example.demo.data.log.UserLogEntity;
 import com.example.demo.dto.log.LogResumo;
 import com.example.demo.repository.AdminLogRepository;
 import com.example.demo.repository.PessoasRepository;

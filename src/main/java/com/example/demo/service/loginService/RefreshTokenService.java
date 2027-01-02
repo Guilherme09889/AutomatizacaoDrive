@@ -1,7 +1,7 @@
 package com.example.demo.service.loginService;
 
-import com.example.demo.controller.data.login.RefreshTokenEntity;
-import com.example.demo.controller.data.pessoas.PessoaEntity;
+import com.example.demo.data.login.RefreshTokenEntity;
+import com.example.demo.data.pessoas.PessoaEntity;
 import com.example.demo.repository.RefreshTokenRepository;
 import com.example.demo.service.pessoasService.BuscarPessoa;
 import org.springframework.beans.factory.annotation.Value;

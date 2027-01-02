@@ -1,6 +1,6 @@
 package com.example.demo.security;
 
-import com.example.demo.controller.data.pessoas.PessoaEntity;
+import com.example.demo.data.pessoas.PessoaEntity;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;

@@ -1,6 +1,6 @@
-package com.example.demo.controller.data.log;
+package com.example.demo.data.log;
 
-import com.example.demo.controller.data.pessoas.AdminEntity;
+import com.example.demo.data.pessoas.AdminEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;

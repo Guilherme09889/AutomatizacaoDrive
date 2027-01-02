@@ -1,6 +1,6 @@
 package com.example.demo.service.loginService;
 
-import com.example.demo.controller.data.pessoas.PessoaEntity;
+import com.example.demo.data.pessoas.PessoaEntity;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;

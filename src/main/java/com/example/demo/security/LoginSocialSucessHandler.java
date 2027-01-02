@@ -1,6 +1,6 @@
 package com.example.demo.security;
 
-import com.example.demo.controller.data.pessoas.PessoaEntity;
+import com.example.demo.data.pessoas.PessoaEntity;
 import com.example.demo.service.loginService.RefreshTokenService;
 import com.example.demo.service.pessoasService.BuscarPessoa;
 import jakarta.servlet.http.HttpServletRequest;

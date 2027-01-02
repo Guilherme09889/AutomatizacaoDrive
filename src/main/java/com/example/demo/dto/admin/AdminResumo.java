@@ -1,6 +1,6 @@
 package com.example.demo.dto.admin;
 
-import com.example.demo.controller.data.pessoas.AdminEntity;
+import com.example.demo.data.pessoas.AdminEntity;
 
 public record AdminResumo(
         Long id,

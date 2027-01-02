@@ -1,6 +1,6 @@
 package com.example.demo.dto.login;
 
-import com.example.demo.controller.data.pessoas.PessoaEntity;
+import com.example.demo.data.pessoas.PessoaEntity;
 
 public record PessoaLogada(
         Long id,

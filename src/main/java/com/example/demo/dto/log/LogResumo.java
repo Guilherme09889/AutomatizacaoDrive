@@ -1,7 +1,7 @@
 package com.example.demo.dto.log;
 
-import com.example.demo.controller.data.log.AdminLogEntity;
-import com.example.demo.controller.data.log.UserLogEntity;
+import com.example.demo.data.log.AdminLogEntity;
+import com.example.demo.data.log.UserLogEntity;
 
 import java.time.LocalDateTime;
 

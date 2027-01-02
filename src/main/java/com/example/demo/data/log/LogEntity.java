@@ -1,4 +1,4 @@
-package com.example.demo.controller.data.log;
+package com.example.demo.data.log;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;

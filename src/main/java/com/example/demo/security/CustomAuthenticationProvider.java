@@ -1,9 +1,9 @@
 package com.example.demo.security;
 
 import com.example.demo.Utils.UtilsClass;
-import com.example.demo.controller.data.pessoas.AdminEntity;
-import com.example.demo.controller.data.pessoas.PessoaEntity;
-import com.example.demo.controller.data.pessoas.UserEntity;
+import com.example.demo.data.pessoas.AdminEntity;
+import com.example.demo.data.pessoas.PessoaEntity;
+import com.example.demo.data.pessoas.UserEntity;
 import com.example.demo.repository.PessoasRepository;
 import com.example.demo.repository.UsersRepository;
 import org.jspecify.annotations.Nullable;

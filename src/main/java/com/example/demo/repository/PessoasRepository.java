@@ -1,6 +1,6 @@
 package com.example.demo.repository;
 
-import com.example.demo.controller.data.pessoas.AdminEntity;
+import com.example.demo.data.pessoas.AdminEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

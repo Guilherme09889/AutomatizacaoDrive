@@ -1,6 +1,6 @@
-package com.example.demo.controller.data.pessoas;
+package com.example.demo.data.pessoas;
 
-import com.example.demo.controller.data.RoleEntity;
+import com.example.demo.data.RoleEntity;
 import jakarta.persistence.Entity;
 
 @Entity
