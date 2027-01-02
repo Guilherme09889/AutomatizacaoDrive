@@ -2,6 +2,7 @@ package com.example.demo.config;
 
 
 import com.example.demo.security.LoginSocialSucessHandler;
+import com.example.demo.security.SemLoginEntryPoint;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,7 +13,6 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -34,6 +34,7 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain (HttpSecurity http,
                                                     LoginSocialSucessHandler sucessHandler,
+                                                    SemLoginEntryPoint semLoginEntryPoint,
                                                     @Value("${login.url-do-front}") String urlDoFront)
             throws Exception{
         return http
@@ -68,6 +69,7 @@ public class SecurityConfiguration {
                 // Aceita o token enviado no cabeçalho Authorization
                 .oauth2ResourceServer(servidor -> {
                     servidor.jwt(Customizer.withDefaults());
+                    servidor.authenticationEntryPoint(semLoginEntryPoint);
                 })
 
                 // Login com Google. Se der errado, volta para o front com um aviso na URL
@@ -78,7 +80,7 @@ public class SecurityConfiguration {
 
                 // Sem token, responde 401 em vez de mandar para uma tela de login
                 .exceptionHandling(erros -> {
-                    erros.authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint());
+                    erros.authenticationEntryPoint(semLoginEntryPoint);
                 })
 
                 .build();

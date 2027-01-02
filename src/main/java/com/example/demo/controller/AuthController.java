@@ -10,7 +10,6 @@ import com.example.demo.service.loginService.RefreshTokenService;
 import com.example.demo.service.pessoasService.BuscarPessoa;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -45,29 +44,21 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@Valid @RequestBody LoginDTO loginDTO) {
-        try {
-            Authentication dadosDigitados =
-                    new UsernamePasswordAuthenticationToken(loginDTO.email(), loginDTO.senha());
-            Authentication login = authenticationProvider.authenticate(dadosDigitados);
+    public ResponseEntity<TokenResposta> login(@Valid @RequestBody LoginDTO loginDTO) {
+        Authentication dadosDigitados =
+                new UsernamePasswordAuthenticationToken(loginDTO.email(), loginDTO.senha());
+        Authentication login = authenticationProvider.authenticate(dadosDigitados);
 
-            PessoaEntity pessoa = (PessoaEntity) login.getPrincipal();
-            return entregarTokens(pessoa);
-        } catch (BadCredentialsException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
-        }
+        PessoaEntity pessoa = (PessoaEntity) login.getPrincipal();
+        return entregarTokens(pessoa);
     }
 
     // Troca o refresh token do cookie por um access token novo e um cookie novo
     @PostMapping("/refresh")
-    public ResponseEntity<?> refresh(
+    public ResponseEntity<TokenResposta> refresh(
             @CookieValue(name = RefreshTokenService.NOME_DO_COOKIE, defaultValue = "") String refreshToken) {
-        try {
-            PessoaEntity pessoa = refreshTokenService.usar(refreshToken);
-            return entregarTokens(pessoa);
-        } catch (BadCredentialsException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
-        }
+        PessoaEntity pessoa = refreshTokenService.usar(refreshToken);
+        return entregarTokens(pessoa);
     }
 
     @PostMapping("/logout")
@@ -83,10 +74,10 @@ public class AuthController {
 
     // Diz ao front quem está logado
     @GetMapping("/me")
-    public ResponseEntity<?> me(Authentication authentication) {
+    public ResponseEntity<PessoaLogada> me(Authentication authentication) {
         Optional<PessoaEntity> pessoa = buscarPessoa.porEmail(authentication.getName());
         if (pessoa.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Faça login novamente");
+            throw new BadCredentialsException("Faça login novamente");
         }
         return ResponseEntity.ok(new PessoaLogada(pessoa.get()));
     }

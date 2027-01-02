@@ -1,6 +1,8 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.PaginaResposta;
 import com.example.demo.dto.user.UserCriar;
+import com.example.demo.dto.user.UserResumo;
 import com.example.demo.service.pessoasService.UserService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
@@ -29,38 +31,20 @@ public class UserController {
 
     @PostMapping("/criar")
     public ResponseEntity<String> criarUser(@Valid @RequestBody UserCriar userCriar) {
-        try {
-            return ResponseEntity.ok(userService.criarUser(userCriar));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Erro ao criar usuário: " + e.getMessage());
-        }
+        return ResponseEntity.ok(userService.criarUser(userCriar));
     }
 
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<?> listarUser(
+    public ResponseEntity<PaginaResposta<UserResumo>> listarUser(
             @PageableDefault(size = 10, sort = "nome", direction = Sort.Direction.ASC) Pageable pageable) {
-        try {
-            return ResponseEntity.ok(userService.listarUser(pageable));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Erro ao listar usuários: " + e.getMessage());
-        }
+        return ResponseEntity.ok(userService.listarUser(pageable));
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<String> deletarUser(@PathVariable Long id, Authentication authentication) {
-        try {
-            return ResponseEntity.ok(userService.deletarUser(id, authentication));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Erro ao deletar usuário: " + e.getMessage());
-        }
+        return ResponseEntity.ok(userService.deletarUser(id, authentication));
     }
 
 }

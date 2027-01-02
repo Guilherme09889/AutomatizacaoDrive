@@ -93,6 +93,30 @@ No Postman, faça o login, copie o `accessToken` e use em **Authorization → Be
 | `DELETE /user/{id}`                | autenticado, role `ADMIN`        |
 | `GET /log`, `GET /log/usuario/{id}`| autenticado, role `ADMIN`        |
 
+## Erros
+
+Todo erro da API volta em JSON, no mesmo formato. A mensagem para mostrar à pessoa fica em `detail`:
+
+```json
+{
+    "title": "Not Found",
+    "status": 404,
+    "detail": "Usuário não encontrado com id: 9"
+}
+```
+
+| Status | Quando acontece |
+|--------|-----------------|
+| `400` | dado inválido ou JSON mal escrito. No login, o campo `erros` diz qual campo está errado |
+| `401` | email ou senha errados, ou token faltando, vencido ou inválido |
+| `403` | está logado, mas não tem permissão |
+| `404` | o registro ou a rota não existe |
+| `409` | o dado já existe em outro cadastro ou está em uso |
+| `429` | muitas requisições em pouco tempo |
+| `500` | erro inesperado. Os detalhes aparecem só no log da aplicação |
+
+Os erros são tratados em `exception/TratadorDeErros.java`, então os controllers não precisam de `try/catch`.
+
 ## Testando os endpoints pelo Postman
 
 URL base: `http://localhost:8080`.
@@ -146,7 +170,7 @@ Para testar telefone inválido, use `(11) 1234` (menos de 10 dígitos).
 }
 ```
 
-Regras de validação (retornam `400` com mensagem se falharem):
+Regras de validação (retornam `400` com mensagem se falharem, ou `409` se o dado já estiver em uso):
 - `senha`: mínimo 8 caracteres, com maiúscula, minúscula, número e caractere especial — e não pode já estar em uso por **nenhum** admin ou user cadastrado.
 - `nome`, `email`, `cpf`, `telefone`: validados na entidade (e-mail precisa ter formato válido, CPF precisa ter dígitos verificadores corretos, telefone precisa ter 10 ou 11 dígitos).
 

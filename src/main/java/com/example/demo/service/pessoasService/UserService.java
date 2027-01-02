@@ -6,6 +6,8 @@ import com.example.demo.data.pessoas.UserEntity;
 import com.example.demo.dto.PaginaResposta;
 import com.example.demo.dto.user.UserCriar;
 import com.example.demo.dto.user.UserResumo;
+import com.example.demo.exception.CadastroDuplicadoException;
+import com.example.demo.exception.NaoEncontradoException;
 import com.example.demo.repository.PessoasRepository;
 import com.example.demo.repository.UsersRepository;
 import com.example.demo.service.logService.LogService;import jakarta.validation.Valid;
@@ -59,24 +61,24 @@ public class UserService {
         boolean emailDeAdmin = pessoasRepository.existsByEmail(emailNormalizado);
         boolean emailDeUser = usersRepository.existsByEmail(emailNormalizado);
         if (emailDeAdmin || emailDeUser) {
-            throw new IllegalArgumentException("Já existe um cadastro com esse email");
+            throw new CadastroDuplicadoException("Já existe um cadastro com esse email");
         }
 
         boolean telefoneDeAdmin = pessoasRepository.existsByTelefone(telefoneNormalizado);
         boolean telefoneDeUser = usersRepository.existsByTelefone(telefoneNormalizado);
         if (telefoneDeAdmin || telefoneDeUser) {
-            throw new IllegalArgumentException("Já existe um cadastro com esse telefone");
+            throw new CadastroDuplicadoException("Já existe um cadastro com esse telefone");
         }
 
         boolean cpfDeAdmin = pessoasRepository.findByCpf(cpfNormalizado).isPresent();
         boolean cpfDeUser = usersRepository.findByCpf(cpfNormalizado).isPresent();
         if (cpfDeAdmin || cpfDeUser) {
-            throw new IllegalArgumentException("Já existe um cadastro com esse cpf");
+            throw new CadastroDuplicadoException("Já existe um cadastro com esse cpf");
         }
 
         boolean senhaJaCadastrada = verificarSenha.senhaJaCadastrada(userCriar.senha());
         if (senhaJaCadastrada) {
-            throw new IllegalArgumentException("Já existe um cadastro com essa senha");
+            throw new CadastroDuplicadoException("Já existe um cadastro com essa senha");
         }
 
         String senhaCriptografada = passwordEncoder.encode(userCriar.senha());
@@ -118,7 +120,7 @@ public class UserService {
     public String deletarUser(Long id, Authentication authentication) {
         Optional<UserEntity> usuarioEncontrado = usersRepository.findById(id);
         if (usuarioEncontrado.isEmpty()) {
-            throw new IllegalArgumentException("Usuário não encontrado com id: " + id);
+            throw new NaoEncontradoException("Usuário não encontrado com id: " + id);
         }
 
         UserEntity user = usuarioEncontrado.get();

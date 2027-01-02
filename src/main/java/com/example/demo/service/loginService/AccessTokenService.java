@@ -27,7 +27,6 @@ public class AccessTokenService {
     public String criar(PessoaEntity pessoa) {
         Instant agora = Instant.now();
 
-        // Qualquer um consegue ler estes dados, então nunca coloque senha ou CPF aqui
         JwtClaimsSet dados = JwtClaimsSet.builder()
                 .subject(pessoa.getEmail())
                 .claim("role", pessoa.getRole().name())

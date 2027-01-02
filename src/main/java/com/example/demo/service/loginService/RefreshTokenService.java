@@ -19,11 +19,6 @@ import java.util.HexFormat;
 import java.util.Optional;
 import java.util.UUID;
 
-// O QUE FAZ: cuida do refresh token, que serve só para pedir um access token novo.
-// Ele vai para o navegador dentro de um cookie.
-//
-// POR QUE: o access token dura pouco. Com o refresh token, a pessoa fica logada
-// por 7 dias sem digitar a senha de novo, e o logout consegue cancelar o acesso.
 @Service
 public class RefreshTokenService {
 
@@ -53,7 +48,6 @@ public class RefreshTokenService {
         return montarCookie(token, DURACAO);
     }
 
-    // Cada refresh token só funciona uma vez: ao usar, ele é apagado
     @Transactional
     public PessoaEntity usar(String token) {
         String hash = gerarHash(token);

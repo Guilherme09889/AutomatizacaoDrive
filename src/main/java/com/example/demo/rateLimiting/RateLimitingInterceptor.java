@@ -5,7 +5,9 @@ import io.github.bucket4j.Bucket;
 import io.github.bucket4j.Refill;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import java.time.Duration;
@@ -56,10 +58,10 @@ public class RateLimitingInterceptor implements HandlerInterceptor {
         boolean tinhaTokenDisponivel = bucketDoCliente.tryConsume(1);
 
         if (!tinhaTokenDisponivel) {
-            response.setStatus(429); // 429 = Too Many Requests
-            response.setContentType("text/plain;charset=UTF-8");
-            response.getWriter().write("Muitas requisições. Aguarde um pouco e tente novamente.");
-            return false; // false = interrompe aqui, o controller nunca é chamado
+            // O erro interrompe aqui, e o controller nunca é chamado.
+            // TOO_MANY_REQUESTS é o status 429
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,
+                    "Muitas requisições. Aguarde um pouco e tente novamente.");
         }
 
         return true; // true = segue o fluxo normal, chama o controller
